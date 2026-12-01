@@ -65,13 +65,12 @@
 
 
     <!-- Bas de la barre latérale -->
-    <div class="sidebar-bottom">
 
-        <a th:href="@{/connexion}" class="sidebar-account">
-            <span class="account-icon">👤</span>
-            <span>Connexion</span>
-        </a>
-
-    </div>
+    <form th:action="@{/logout}" method="post">
+        <span class="account-icon">👤</span>
+        <button type="submit" class="btn btn-danger">
+            Déconnexion
+        </button>
+    </form>
 
 </header>

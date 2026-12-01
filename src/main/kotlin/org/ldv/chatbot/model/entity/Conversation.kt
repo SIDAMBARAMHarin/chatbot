@@ -4,6 +4,8 @@ package org.ldv.chatbot.model.entity
 import jakarta.persistence.*
 import java.time.LocalDateTime
 
+
+
 @Entity
 @Table(name = "conversation")
 open class Conversation(
@@ -22,7 +24,10 @@ open class Conversation(
     // Association Many to One avec ModeleIA
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "modele_ia_id", nullable = false)
-    open var modeleIA: ModeleIA? = null
+    open var modeleIA: ModeleIA? = null,
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "utilisateur_id", nullable = false)
+    open var utilisateur: Utilisateur
 
 ) {
 
@@ -38,4 +43,6 @@ open class Conversation(
     fun mettreAJourDate() {
         dateModification = LocalDateTime.now()
     }
+
+
 }

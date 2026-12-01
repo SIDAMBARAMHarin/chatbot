@@ -92,3 +92,26 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+// Afficher ou masquer le mot de passe
+document.addEventListener("DOMContentLoaded", function () {
+
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    if (!passwordInput || !togglePassword) {
+        return;
+    }
+
+    togglePassword.addEventListener("click", function () {
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            this.textContent = "◉";
+        } else {
+            passwordInput.type = "password";
+            this.textContent = "👁";
+        }
+
+    });
+
+});

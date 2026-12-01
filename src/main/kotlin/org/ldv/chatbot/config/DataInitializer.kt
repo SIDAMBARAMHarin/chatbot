@@ -2,20 +2,59 @@ package org.ldv.chatbot.model
 
 import org.ldv.chatbot.model.dao.FournisseurIADAO
 import org.ldv.chatbot.model.dao.ModeleIADAO
+import org.ldv.chatbot.model.dao.RoleDAO
+import org.ldv.chatbot.model.dao.UtilisateurDAO
 import org.ldv.chatbot.model.entity.FournisseurIA
 import org.ldv.chatbot.model.entity.ModeleIA
+import org.ldv.chatbot.model.entity.Role
+import org.ldv.chatbot.model.entity.Utilisateur
 import org.springframework.boot.CommandLineRunner
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.security.crypto.password.PasswordEncoder
 
 @Configuration
 class DataInitializer(
     private val fournisseurIADAO: FournisseurIADAO,
-    private val modeleIADAO: ModeleIADAO
+    private val modeleIADAO: ModeleIADAO,
+    private val roleDAO: RoleDAO,
+    private val utilisateurDAO: UtilisateurDAO,
+    private val passwordEncoder: PasswordEncoder
+
 ) {
 
     @Bean
     fun initData() = CommandLineRunner {
+        // Les rôles
+        val roles = roleDAO.findAll()
+        if (roles.isEmpty()) {
+            roleDAO.save(Role(nom = "Utilisateur", nomLogique = "ROLE_USER"))
+            roleDAO.save(Role(nom = "Administrateur", nomLogique ="ROLE_ADMIN"))
+        }
+        val roleAdmin = roleDAO.findAll().first { it.nomLogique == "ROLE_ADMIN" }
+        val roleUser = roleDAO.findAll().first { it.nomLogique == "ROLE_USER" }
+
+// Les utilisateurs
+        val utilisateurs = utilisateurDAO.findAll()
+        if (utilisateurs.isEmpty()) {
+            utilisateurDAO.save(
+                Utilisateur(
+                    prenom = "Admin",
+                    nom = "Admin",
+                    email = "admin@email.com",
+                    motDePasse = passwordEncoder.encode("admin123")!!,
+                    role = roleAdmin
+                )
+            )
+            utilisateurDAO.save(
+                Utilisateur(
+                    nom = "Prane",
+                    prenom = "Doli",
+                    email = "doli.prane@email.com",
+                    motDePasse = passwordEncoder.encode("user123")!!,
+                    role = roleUser)
+            )
+        }
 
         // Vérifier si le fournisseur Mistral existe déjà
         val mistral = fournisseurIADAO.findAll()
