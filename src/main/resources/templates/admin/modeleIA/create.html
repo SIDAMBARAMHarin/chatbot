@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{utilisateur/base :: layout(~{::main})}">
+
+<main>
+    <div class="container mt-4">
+
+        <h1>Ajouter un modèle IA</h1>
+
+        <div th:if="${erreur}" class="alert alert-danger"
+             th:text="${erreur}"></div>
+
+        <form method="post" th:action="@{/admin/modeles-ia}">
+
+            <div class="mb-3">
+                <label for="nom" class="form-label">Nom du modèle</label>
+                <input type="text" id="nom" name="nom"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="fournisseurIAId" class="form-label">
+                    Fournisseur IA
+                </label>
+
+                <select id="fournisseurIAId" name="fournisseurIAId"
+                        class="form-select" required>
+
+                    <option value="">Sélectionnez un fournisseur</option>
+
+                    <option th:each="fournisseur : ${fournisseurs}"
+                            th:value="${fournisseur.id}"
+                            th:text="${fournisseur.nom}">
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="identifiantAPI" class="form-label">
+                    Identifiant API
+                </label>
+                <input type="text" id="identifiantAPI"
+                       name="identifiantAPI" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label for="urlAPI" class="form-label">URL de l'API</label>
+                <input type="url" id="urlAPI" name="urlAPI"
+                       class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">
+                    Description
+                </label>
+                <textarea id="description" name="description"
+                          rows="4" class="form-control"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="logo" class="form-label">Chemin du logo</label>
+                <input type="text" id="logo" name="logo"
+                       class="form-control">
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Créer
+            </button>
+
+            <a th:href="@{/admin/modeles-ia}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+    </div>
+</main>
+
+</html>

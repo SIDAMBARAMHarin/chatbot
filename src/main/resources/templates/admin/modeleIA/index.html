@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{utilisateur/base :: layout(~{::main})}">
+
+<main>
+    <div class="container mt-4 admin-wide">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="mb-0">Gestion des modèles IA</h1>
+            <a th:href="@{/admin/modeles-ia/create}"
+               class="btn btn-success"
+               style="position: relative; top: 60px;">Ajouter un modèle IA</a>
+        </div>
+        <div th:if="${succes}" th:text="${succes}"
+             class="alert alert-success"></div>
+        <div th:if="${erreur}" th:text="${erreur}"
+             class="alert alert-danger"></div>
+        <div class="table-wrapper">
+            <table class="table table-admin">
+                <thead>
+                <tr>
+                    <th>ID</th><th>Nom</th><th>Fournisseur</th>
+                    <th>Description</th><th>URL API</th><th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="modeleIA : ${modelesIA}">
+                    <td th:text="${modeleIA.id}"></td>
+                    <td th:text="${modeleIA.nom}"></td>
+                    <td th:text="${modeleIA.fournisseurIA?.nom}"></td>
+                    <td th:text="${modeleIA.description}"></td>
+                    <td th:text="${modeleIA.urlAPI}"></td>
+                    <td>
+                        <a class="btn btn-secondary btn-sm"
+                           th:href="@{/admin/modeles-ia/{id}(id=${modeleIA.id})}">
+                            Consulter</a>
+                        <a class="btn btn-success btn-sm"
+                           th:href="@{/admin/modeles-ia/{id}/edit(id=${modeleIA.id})}">
+                            Modifier</a>
+                        <form method="post" class="d-inline"
+                              th:action="@{/admin/modeles-ia/{id}(id=${modeleIA.id})}"
+                              onsubmit="return confirm('Supprimer ce modèle IA ?')">
+                            <input type="hidden" name="_method" value="DELETE">
+                            <button type="submit" class="btn btn-supprimer btn-sm">
+                                Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p th:if="${#lists.isEmpty(modelesIA)}">Aucun modèle IA.</p>
+    </div>
+</main>
+
+
+</html>

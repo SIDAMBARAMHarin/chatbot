@@ -71,9 +71,10 @@ class ChatController(
     }
 
     // Page de connexion
-    @GetMapping("/connexion")
-    fun afficherConnexion(): String {
-        return "login"
+    @GetMapping("/login")
+    fun afficherConnexion(model: Model): String {
+        model.addAttribute("pageConnexion", true)
+        return "auth/login"
     }
 
     // Page d'inscription

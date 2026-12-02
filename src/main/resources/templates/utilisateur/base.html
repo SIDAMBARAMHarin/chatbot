@@ -24,8 +24,8 @@
 
 <div class="app-shell">
 
-    <!-- Barre latérale -->
-    <aside class="sidebar">
+    <!-- Barre latérale  -->
+    <aside class="sidebar" th:if="${pageConnexion != true}">
         <div th:replace="~{fragments/header :: header}"></div>
     </aside>
 
@@ -36,7 +36,8 @@
             Contenu de la page
         </main>
 
-        <div th:replace="~{fragments/footer :: footer}"></div>
+        <div th:if="${pageConnexion != true}"
+             th:replace="~{fragments/footer :: footer}"></div>
 
     </div>
 

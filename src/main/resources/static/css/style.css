@@ -824,6 +824,7 @@ body:has(.login-page) .main-panel {
     .login-card {
         padding: 30px 22px;
     }
+
     /* LOGO PAGE CONNEXION */
 
     .login-presentation .login-logo {
@@ -837,18 +838,22 @@ body:has(.login-page) .main-panel {
         position: relative;
         z-index: 10;
     }
+
     /* Conteneur du champ mot de passe */
+
     .password-container {
         position: relative;
         width: 100%;
     }
 
     /* Champ de saisie */
+
     .password-container .login-input {
         padding-right: 45px;
     }
 
     /* Bouton œil */
+
     .password-toggle {
         position: absolute;
         top: 50%;
@@ -869,24 +874,28 @@ body:has(.login-page) .main-panel {
     }
 
     /* Survol */
+
     .password-toggle:hover {
         color: #ffffff;
     }
 
     /* Focus */
+
     .password-toggle:focus {
         outline: none;
         box-shadow: none;
     }
+
     /* Conteneur mot de passe */
+
     .password-container {
         position: relative;
         width: 100%;
     }
 
     /* Champ de saisie */
-
 }
+
 /* =====================================
    AFFICHER / MASQUER MOT DE PASSE
 ===================================== */
@@ -922,4 +931,174 @@ body:has(.login-page) .main-panel {
 
 .password-toggle:hover {
     color: #7952c7;
+}
+
+
+/* =====================================
+   ADMIN - PAGE CREATION MODELE IA
+===================================== */
+
+.main-panel main .container h1,
+.main-panel main .container label {
+    color: #ffffff !important;
+}
+
+/* Champs */
+.main-panel main .container input,
+.main-panel main .container textarea,
+.main-panel main .container select {
+    background-color: #242234 !important;
+    color: #ffffff !important;
+    border: 1px solid #494258 !important;
+}
+
+/* Focus violet */
+.main-panel main .container input:focus,
+.main-panel main .container textarea:focus,
+.main-panel main .container select:focus {
+    background-color: #242234 !important;
+    color: #ffffff !important;
+    border-color: #8060e8 !important;
+    box-shadow: 0 0 0 3px rgba(128, 96, 232, 0.25) !important;
+    outline: none !important;
+}
+
+/* Bouton Créer */
+.main-panel main .container button,
+.main-panel main .container .btn-success {
+    background-color: #8060e8 !important;
+    border-color: #8060e8 !important;
+    color: #ffffff !important;
+}
+
+/* Survol Créer */
+.main-panel main .container button:hover,
+.main-panel main .container .btn-success:hover {
+    background-color: #6b4ed0 !important;
+    border-color: #6b4ed0 !important;
+}
+
+/* Bouton Annuler */
+.main-panel main .container .btn-secondary {
+    background-color: #242234 !important;
+    border-color: #494258 !important;
+    color: #ffffff !important;
+}
+
+/* Options de sélection */
+.main-panel main .container select option {
+    background-color: #242234 !important;
+    color: #ffffff !important;
+}
+
+/* Couleur du menu déroulant fournisseur */
+.main-panel main .container select {
+    accent-color: #8060e8 !important;
+    background-color: #242234 !important;
+    color: #ffffff !important;
+}
+
+.main-panel main .container select option {
+    background-color: #242234 !important;
+    color: #ffffff !important;
+}
+
+/* Option sélectionnée */
+.main-panel main .container select option:checked {
+    background-color: #8060e8 !important;
+    color: #ffffff !important;
+}
+
+/* =====================================
+   ADMIN - LISTE DES MODELES IA
+===================================== */
+
+/* Boutons (liens) violets / gris comme le reste du site */
+.main-panel main .container a.btn-success {
+    background-color: #8060e8 !important;
+    border-color: #8060e8 !important;
+    color: #ffffff !important;
+}
+
+.main-panel main .container a.btn-success:hover {
+    background-color: #6b4ed0 !important;
+    border-color: #6b4ed0 !important;
+}
+
+.main-panel main .container a.btn-secondary:hover {
+    background-color: #39334d !important;
+    border-color: #8060e8 !important;
+}
+
+/* Bouton Supprimer */
+.main-panel main .container .btn-supprimer {
+    background-color: #242234 !important;
+    border: 1px solid #494258 !important;
+    color: #ffffff !important;
+}
+
+.main-panel main .container .btn-supprimer:hover {
+    background-color: #642d3b !important;
+    border-color: #642d3b !important;
+}
+
+/* Tableau */
+.table-admin {
+    --bs-table-bg: #242234;
+    --bs-table-color: #ffffff;
+    --bs-table-border-color: #494258;
+    --bs-table-hover-bg: #302b40;
+    --bs-table-hover-color: #ffffff;
+    color: #ffffff;
+    border-color: #494258;
+    margin-top: 10px;
+}
+
+.table-admin thead th {
+    background-color: #11101d;
+    color: #a994f5;
+    font-weight: 600;
+    border-bottom: 1px solid #494258;
+}
+
+.table-admin td {
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.table-admin td:last-child {
+    white-space: nowrap;
+}
+
+/* Alertes */
+.main-panel main .container .alert-success {
+    background: rgba(128, 96, 232, 0.15);
+    border: 1px solid #8060e8;
+    color: #ffffff;
+}
+
+.main-panel main .container .alert-danger {
+    background: rgba(100, 45, 59, 0.5);
+    border: 1px solid #642d3b;
+    color: #ffffff;
+}
+
+.main-panel main .container > p {
+    color: #aaa5bb;
+}
+
+/* Liste admin : pleine largeur, bouton Ajouter collé à droite */
+.admin-wide {
+    max-width: none;
+    padding-top: 40px;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+/* Tableau centré dans la page */
+.table-wrapper {
+    width: 100%;
+    max-width: 1200px;
+    margin: 80px auto 0;
+    overflow-x: auto;
 }

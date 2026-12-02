@@ -26,14 +26,16 @@ class DataInitializer(
     @Bean
     fun initData() = CommandLineRunner {
         // Les rôles
-        val roles = roleDAO.findAll()
-        if (roles.isEmpty()) {
+        if (!roleDAO.findAll().any { it.nomLogique == "ROLE_USER" }) {
             roleDAO.save(Role(nom = "Utilisateur", nomLogique = "ROLE_USER"))
-            roleDAO.save(Role(nom = "Administrateur", nomLogique ="ROLE_ADMIN"))
         }
+
+        if (!roleDAO.findAll().any { it.nomLogique == "ROLE_ADMIN" }) {
+            roleDAO.save(Role(nom = "Administrateur", nomLogique = "ROLE_ADMIN"))
+        }
+
         val roleAdmin = roleDAO.findAll().first { it.nomLogique == "ROLE_ADMIN" }
         val roleUser = roleDAO.findAll().first { it.nomLogique == "ROLE_USER" }
-
 // Les utilisateurs
         val utilisateurs = utilisateurDAO.findAll()
         if (utilisateurs.isEmpty()) {

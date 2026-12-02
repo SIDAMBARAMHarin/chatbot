@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{utilisateur/base :: layout(~{::main})}">
+
+<main>
+    <div class="container mt-4">
+
+        <h1>Modifier un modèle IA</h1>
+
+        <div th:if="${erreur}" class="alert alert-danger"
+             th:text="${erreur}"></div>
+
+        <form method="post"
+              th:action="@{/admin/modeles-ia/{id}(id=${modeleIA.id})}">
+
+            <div class="mb-3">
+                <label for="nom" class="form-label">Nom du modèle</label>
+                <input type="text" id="nom" name="nom"
+                       class="form-control"
+                       th:value="${modeleIA.nom}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="fournisseurIAId" class="form-label">
+                    Fournisseur IA
+                </label>
+
+                <select id="fournisseurIAId" name="fournisseurIAId"
+                        class="form-select" required>
+
+                    <option value="">Sélectionnez un fournisseur</option>
+
+                    <option th:each="fournisseur : ${fournisseurs}"
+                            th:value="${fournisseur.id}"
+                            th:text="${fournisseur.nom}"
+                            th:selected="${modeleIA.fournisseurIA?.id == fournisseur.id}">
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="identifiantAPI" class="form-label">
+                    Identifiant API
+                </label>
+                <input type="text" id="identifiantAPI"
+                       name="identifiantAPI" class="form-control"
+                       th:value="${modeleIA.identifiantAPI}">
+            </div>
+
+            <div class="mb-3">
+                <label for="urlAPI" class="form-label">URL de l'API</label>
+                <input type="url" id="urlAPI" name="urlAPI"
+                       class="form-control"
+                       th:value="${modeleIA.urlAPI}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">
+                    Description
+                </label>
+                <textarea id="description" name="description"
+                          rows="4" class="form-control"
+                          th:text="${modeleIA.description}"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="logo" class="form-label">Chemin du logo</label>
+                <input type="text" id="logo" name="logo"
+                       class="form-control"
+                       th:value="${modeleIA.logo}">
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Enregistrer les modifications
+            </button>
+
+            <a th:href="@{/admin/modeles-ia}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+        <div th:if="${succes}" class="alert alert-success mt-4"
+             th:text="${succes}">
+        </div>
+    </div>
+</main>
+
+</html>

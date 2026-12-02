@@ -1,4 +1,3 @@
-
 package org.ldv.chatbot.model.entity
 
 import jakarta.persistence.*
@@ -24,8 +23,7 @@ open class ModeleIA(
 
     open var logo: String = "",
 
-    // Association Many to One avec FournisseurIA
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "fournisseur_ia_id", nullable = false)
     open var fournisseurIA: FournisseurIA? = null
 )

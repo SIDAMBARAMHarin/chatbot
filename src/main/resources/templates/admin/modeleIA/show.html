@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{utilisateur/base :: layout(~{::main})}">
+
+<main>
+    <div class="container mt-4">
+
+        <h1>Détails du modèle IA</h1>
+
+        <div class="mb-3">
+            <label for="id" class="form-label">ID</label>
+            <input type="text" id="id" class="form-control"
+                   th:value="${modeleIA.id}" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label for="nom" class="form-label">Nom du modèle</label>
+            <input type="text" id="nom" class="form-control"
+                   th:value="${modeleIA.nom}" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label for="fournisseur" class="form-label">Fournisseur IA</label>
+            <input type="text" id="fournisseur" class="form-control"
+                   th:value="${modeleIA.fournisseurIA?.nom}" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label for="identifiantAPI" class="form-label">Identifiant API</label>
+            <input type="text" id="identifiantAPI" class="form-control"
+                   th:value="${modeleIA.identifiantAPI}" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label for="urlAPI" class="form-label">URL de l'API</label>
+            <input type="text" id="urlAPI" class="form-control"
+                   th:value="${modeleIA.urlAPI}" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea id="description" rows="4" class="form-control"
+                      th:text="${modeleIA.description}" readonly></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="logo" class="form-label">Chemin du logo</label>
+            <input type="text" id="logo" class="form-control"
+                   th:value="${modeleIA.logo}" readonly>
+        </div>
+
+        <a th:href="@{/admin/modeles-ia/{id}/edit(id=${modeleIA.id})}"
+           class="btn btn-success">
+            Modifier
+        </a>
+
+        <a th:href="@{/admin/modeles-ia}"
+           class="btn btn-secondary">
+            Retour
+        </a>
+
+    </div>
+</main>
+
+</html>
