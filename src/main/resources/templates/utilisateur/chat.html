@@ -94,7 +94,7 @@
                 <!-- Modèle utilisé -->
                 <div class="model-current d-flex align-items-center gap-2">
 
-                    <img th:src="${#strings.startsWith(#strings.toLowerCase(conversation.modeleIA.nom), 'mistral')} ? @{/img/mistral.png} : @{/img/gemini.jpeg}"
+                    <img th:src="${#strings.startsWith(#strings.toLowerCase(conversation.modeleIA.nom), 'mistral')} ? @{/img/mistral.png} : @{/img/gemini.png}"
                          th:alt="${conversation.modeleIA.nom}"
                          alt="Logo IA"
                          width="40"

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*
 import org.springframework.web.servlet.mvc.support.RedirectAttributes
 import org.springframework.http.HttpStatus
 import org.springframework.web.server.ResponseStatusException
+import org.springframework.dao.DataIntegrityViolationException
 
 @Controller
 @RequestMapping("/admin/modeles-ia")
@@ -144,6 +145,40 @@ class AdminModeleIAController(
         modeleIADAO.save(modeleIA)
 
         redirectAttributes.addFlashAttribute("succes", "Le modèle IA a bien été modifié.")
+
+        return "redirect:/admin/modeles-ia"
+    }
+    @DeleteMapping("/{id}")
+    fun destroy(
+        @PathVariable id: Long,
+        redirectAttributes: RedirectAttributes
+    ): String {
+
+        val modeleIA = modeleIADAO.findById(id)
+            .orElseThrow {
+                ResponseStatusException(HttpStatus.NOT_FOUND, "Modèle IA introuvable")
+            }
+
+        if (conversationDAO.existsByModeleIA(modeleIA)) {
+            redirectAttributes.addFlashAttribute(
+                "erreur",
+                "Ce modèle IA est utilisé dans une conversation et ne peut pas être supprimé."
+            )
+            return "redirect:/admin/modeles-ia"
+        }
+
+        try {
+            modeleIADAO.delete(modeleIA)
+            redirectAttributes.addFlashAttribute(
+                "succes",
+                "Le modèle IA a bien été supprimé."
+            )
+        } catch (exception: DataIntegrityViolationException) {
+            redirectAttributes.addFlashAttribute(
+                "erreur",
+                "Impossible de supprimer ce modèle IA."
+            )
+        }
 
         return "redirect:/admin/modeles-ia"
     }

@@ -2,6 +2,7 @@ package org.ldv.chatbot.model.dao
 
 import org.ldv.chatbot.model.entity.Conversation
 import org.ldv.chatbot.model.entity.Utilisateur
+import org.ldv.chatbot.model.entity.ModeleIA
 import org.springframework.data.jpa.repository.JpaRepository
 
 interface ConversationDAO : JpaRepository<Conversation, Long> {
@@ -17,4 +18,5 @@ interface ConversationDAO : JpaRepository<Conversation, Long> {
         utilisateur: Utilisateur
     ): Conversation?
 
+    fun existsByModeleIA(modeleIA: ModeleIA): Boolean
 }

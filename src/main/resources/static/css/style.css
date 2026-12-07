@@ -122,6 +122,10 @@
     font-size: 20px;
 }
 
+.sidebar-content .btn-admin-models {
+    margin-top: 10px;
+}
+
 .sidebar-content .btn-new-chat:hover {
     background: #39334d;
     border-color: #8060e8;
@@ -1099,6 +1103,32 @@ body:has(.login-page) .main-panel {
 .table-wrapper {
     width: 100%;
     max-width: 1200px;
-    margin: 80px auto 0;
+    margin: 20px auto 0;
     overflow-x: auto;
+    overflow-y: auto;
+    max-height: 60vh;          /* bloc scrollable verticalement */
+    border: 1px solid #494258;
+    border-radius: 10px;
+}
+
+.table-wrapper .table-admin {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* En-tête du tableau fixe pendant le défilement */
+.table-wrapper .table-admin thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.table-wrapper::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+    background: #494258;
+    border-radius: 10px;
 }

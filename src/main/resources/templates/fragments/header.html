@@ -1,4 +1,5 @@
-<header th:fragment="header" class="sidebar-content">
+<header th:fragment="header" class="sidebar-content"
+        xmlns:th="http://www.thymeleaf.org">
 
     <!-- Logo Seal IA -->
     <a class="navbar-brand d-flex align-items-center gap-2"
@@ -17,6 +18,16 @@
 
         <span>+</span>
         Nouvelle conversation
+
+    </a>
+
+    <!-- Gestion des modèles IA (admin uniquement) -->
+    <a th:if="${estAdmin}"
+       th:href="@{/admin/modeles-ia}"
+       class="btn btn-new-chat btn-admin-models">
+
+        <span>⚙</span>
+        Gérer les modèles IA
 
     </a>
 
